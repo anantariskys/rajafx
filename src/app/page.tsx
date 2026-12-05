@@ -1,4 +1,3 @@
-import "@splidejs/react-splide/css";
 import Hero from "@/components/Section/landing/Hero";
 import About from "@/components/Section/landing/About";
 

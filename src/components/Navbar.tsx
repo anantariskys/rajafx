@@ -21,6 +21,7 @@ const Navbar = () => {
         submenu: [
           { name: "Valetax", path: "/valetax", activePath: ["/valetax", "/valetax/jenis-akun", "/valetax/copy-trading"] },
           { name: "XM", path: "/xm", activePath: ["/xm", "/xm/copy-trading", "/xm/jenis-akun"] },
+          { name: "Markets4you", path: "/markets4you", activePath: ["/markets4you"] },
         ],
       },
       { name: "Rebate", path: "/rebate", activePath: ["/rebate"] },

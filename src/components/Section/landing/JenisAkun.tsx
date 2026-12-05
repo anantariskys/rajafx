@@ -1,114 +1,85 @@
-'use client'
-import Button from '@/components/Button'
-import { jenisAkunValetax, jenisAkunXM } from '@/data/jenisAkun'
-import SectionLayout from '@/layouts/SectionLayout'
-import { Icon } from '@iconify/react/dist/iconify.js'
-import { Splide, SplideSlide } from '@splidejs/react-splide'
-import Image from 'next/image'
-import React from 'react'
-import XM from "@/assets/xm2.png";
-import Valetax from "@/assets/valetax.png";
-import Link from 'next/link'
-const JenisAkun = () => {
-  return (
-    <SectionLayout
-    autoContainer={false}
-    title="Jenis Akun"
-    subTitle="Pilih jenis akun sesuai kebutuhan anda  yang terus berkembang."
-  >
-    <main className="md:py-24 space-y-16">
-      <div className=" bg-[#E8E8E999]/60">
-        <div className="w-full container gap-4 md:flex-row flex-col  py-8 flex justify-between items-center">
-          <div className="space-y-2">
-            <Image src={XM} width={200} alt="xm" />
-        
-          </div>
-          <div className="max-w-4xl w-full md:flex-row flex-col  flex gap-4">
-            {jenisAkunXM.map((item, index) => (
-              <div
-                key={index}
-                className=" w-full gap-4 bg-white flex flex-col justify-between rounded-lg p-6 border"
-              >
-                <div>
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    className="w-28 aspect-square object-contain mx-auto"
-                    draggable={false}
-                  />
-                  <h4 className="font-semibold text-lg text-center">
-                    {item.name}
-                  </h4>
-                  <p className="text-center text-[#6B6E73]">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="font-semibold flex flex-col gap-2">
-                  <p className=" text-center">
-                    Minimum Deposit {item.minimum_deposit}
-                  </p>
-                <Link href={'/xm/jenis-akun'}>
-                  <Button width="w-full">Lihat lebih lengkap</Button>
-                </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className=" bg-[#E8E8E999]/60">
-        <div className="w-full container gap-4   py-8 flex md:flex-row flex-col justify-between items-center">
-          <div className="space-y-2">
-            <Image src={Valetax} width={200} alt="valetax" />
-        
-          </div>
-          <div className="max-w-4xl w-full  flex gap-4">
-            <Splide
-              options={{
-                perPage: 3, // Menampilkan 3 item per slide
-                perMove: 1, // Berpindah 1 item per geser
-                gap: "1rem", // Jarak antar item
-                pagination: true, // Menampilkan pagination
-                arrows: true, // Menampilkan navigasi panah
-                breakpoints: {
-                  1024: { perPage: 2 }, // 2 item per halaman di layar kecil
-                  768: { perPage: 1 }, // 1 item per halaman di layar lebih kecil
-                },
-              }}
-              className="max-w-4xl w-full"
-            >
-              {jenisAkunValetax.map((item, index) => (
-                <SplideSlide key={index}>
-                  <div className=" w-full gap-4 h-full bg-white flex flex-col justify-between rounded-lg p-6 border">
-                    <div>
-                      <div className="p-4 mx-auto rounded-2xl w-fit mb-4 bg-[#E6F7E8] text-[#25C660] ">
-                        <Icon icon={item.icon} className="text-4xl" />
-                      </div>
-                      <h4 className="font-semibold text-lg mb-2 text-center">
-                        {item.name}
-                      </h4>
-                      <p className="text-center text-[#6B6E73]">
-                        {item.description}
-                      </p>
-                    </div>
-                    <div className="font-semibold space-y-2">
-                      <p className=" text-center">
-                        Minimum Deposit {item.minimum_deposit}
-                      </p>
-                      <Link href={`/valetax/jenis-akun/${item.slug}`}>
-                      <Button width="w-full">Lihat lebih lengkap</Button>
-                      </Link>
-                    </div>
-                  </div>
-                </SplideSlide>
-              ))}
-            </Splide>
-          </div>
-        </div>
-      </div>
-    </main>
-  </SectionLayout>
-  )
-}
+"use client";
 
-export default JenisAkun
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import SegmentedTabs from "@/components/SegmentedTabs";
+import { BrokerKey, brokerTabs, jenisAkunHome } from "@/data/jenisAkunHome";
+
+const gridCols: Record<BrokerKey, string> = {
+  xm: "md:grid-cols-3",
+  valetax: "md:grid-cols-3",
+  markets4you: "md:grid-cols-2 lg:grid-cols-4",
+};
+
+const JenisAkun = () => {
+  const [active, setActive] = useState<BrokerKey>("xm");
+
+  return (
+    <section className="mb-20 border-y border-[#E2E4EA] bg-[#F7F8FA] py-16 md:py-20">
+      <div className="container space-y-8">
+        <div className="space-y-2 text-center">
+          <h2 className="text-3xl font-bold tracking-[-0.5px] text-primary md:text-4xl md:leading-[44px]">
+            Jenis Akun
+          </h2>
+          <p className="text-sm leading-[22px] text-[#45474B]">
+            Pilih broker untuk melihat tipe akun sesuai kebutuhan trading Anda
+            yang terus berkembang.
+          </p>
+        </div>
+
+        <SegmentedTabs
+          idPrefix="jenis-akun"
+          ariaLabel="Pilih Broker untuk Jenis Akun"
+          options={brokerTabs}
+          value={active}
+          onChange={setActive}
+        />
+
+        <div
+          role="tabpanel"
+          id={`jenis-akun-panel-${active}`}
+          aria-labelledby={`jenis-akun-tab-${active}`}
+          className={`grid gap-6 ${gridCols[active]}`}
+        >
+          {jenisAkunHome[active].map((item) => (
+            <article
+              key={item.name}
+              className="flex flex-col justify-between gap-4 rounded-xl border border-[#E2E4EA] bg-white p-[25px]"
+            >
+              <div className="space-y-2">
+                <div
+                  className={`flex size-10 items-center justify-center rounded-lg ${
+                    item.accent ? "bg-[#C5FFC8]" : "bg-[#F2F3F9]"
+                  }`}
+                >
+                  <Image src={item.icon} alt="" width={20} height={20} />
+                </div>
+                <h3 className="text-xl font-semibold leading-7 text-primary">
+                  {item.name}
+                </h3>
+                <p className="text-sm leading-[22px] text-[#45474B]">
+                  {item.description}
+                </p>
+              </div>
+              <div className="space-y-2 border-t border-[#E2E4EA] pt-2">
+                <p className="text-sm font-semibold text-primary">
+                  Minimum Deposit {item.minimumDeposit}
+                </p>
+                <Link
+                  href={item.link}
+                  className="flex w-fit items-center gap-1 text-xs font-semibold tracking-[0.2px] text-[#45474B] hover:text-primary"
+                >
+                  Lihat lebih lengkap
+                  <Image src="/icons/home/arrow-right.svg" alt="" width={14} height={14} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default JenisAkun;

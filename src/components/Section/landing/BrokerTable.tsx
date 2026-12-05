@@ -1,143 +1,100 @@
-import Button from "@/components/Button";
 import Image from "next/image";
-import React from "react";
-import XM from "@/assets/xm2.png";
-import Valetax from "@/assets/valetax.png";
 import Link from "next/link";
-import { Icon } from "@iconify/react/dist/iconify.js";
+import { brokerComparison } from "@/data/brokers";
+
 const BrokerTable = () => {
+  const { columns, rows } = brokerComparison;
+
   return (
-    <section className="container md:text-base text-xs font-semibold flex md:flex-row flex-col justify-center md:gap-8 md:py-16">
-      <main className="w-full text-[0.9rem] font-semibold flex flex-col md:flex-row justify-center gap-8 py-16">
-        <div className="max-w-sm w-full  rounded-lg flex flex-col justify-start">
-          <div className="p-6 flex flex-col items-start ">
-            <div className="w-24 aspect-video"></div>
-            <p>Regulator</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Headquarter</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Tipe Akun</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Demo Akun</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Min Deposit</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Max Leverage</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Account Currencies</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Platform Trading</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="">Instrumen Pasar</p>
-          </div>
-          <div className="px-6 py-4 border-t "></div>
+    <section className="bg-white pb-20 pt-10">
+      <div className="container space-y-8">
+        <div className="space-y-2">
+          <h2 className="text-3xl font-bold tracking-[-0.5px] text-primary md:text-4xl md:leading-[44px]">
+            Perbandingan Broker &amp; Akun
+          </h2>
+          <p className="max-w-[556px] text-sm leading-[22px] text-[#45474B]">
+            Bandingkan regulasi, spesifikasi akun, minimum deposit, dan platform
+            trading dari ketiga broker secara berdampingan.
+          </p>
         </div>
-        <div className="max-w-md w-full border rounded-lg flex flex-col justify-between">
-          <div className="p-6 flex flex-col items-center ">
-            <Image
-              src={XM}
-              className="w-24 aspect-video object-contain"
-              alt="xm"
-            />
-            <p>ASIC, CySEC, FSC (Offshore), DFSA, FSCA</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">Belize</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">3 Tipe</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <Icon
-              className="text-2xl text-[#25C660] mx-auto"
-              icon={"material-symbols:check-circle-outline-rounded"}
-            />
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">5 USD</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">1:1000</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">
-              ZAR, SGD, PLN HUF, AUD, CHF, JPY, GBP, EUR, USD
-            </p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">MT4, MT5 </p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">
-              Forex, Logam Mulia, Indeks Saham, Mata Uang kripto, Indeks
-              Tematik, Saham, Saham Turbo, Komoditas, Energi{" "}
-            </p>
-          </div>
-          <div className="px-6 py-4 border-t font-normal ">
-            <Link
-              target="_blank"
-              href={"https://clicks.pipaffiliates.com/c?c=50430&l=id&p=1"}
-            >
-              <Button width="w-full">Buka Akun Sekarang</Button>
-            </Link>
-          </div>
+
+        <div className="overflow-x-auto rounded-xl border border-[#E2E4EA] bg-white">
+          <table className="w-full min-w-[760px] table-fixed text-sm">
+            <thead>
+              <tr className="border-b border-[#E2E4EA] bg-[#F7F8FA]">
+                <th
+                  scope="col"
+                  className="px-4 py-5 text-left text-xs font-semibold uppercase tracking-[0.6px] text-[#45474B]"
+                >
+                  Perbandingan
+                </th>
+                {columns.map((col) => (
+                  <th
+                    key={col.name}
+                    scope="col"
+                    className={`p-4 text-center text-base font-semibold ${
+                      col.highlight ? "text-[#12804B]" : "text-primary"
+                    }`}
+                  >
+                    {col.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label} className="border-t border-[#E2E4EA] first:border-t-0">
+                  <th scope="row" className="px-4 py-[15px] text-left font-semibold text-primary">
+                    {row.label}
+                  </th>
+                  {row.values.map((value, i) => (
+                    <td key={i} className="px-4 py-[14px] text-center leading-[22px] text-[#45474B]">
+                      {typeof value === "boolean" ? (
+                        value ? (
+                          <Image
+                            src="/icons/home/check-circle.svg"
+                            alt="Tersedia"
+                            width={20}
+                            height={20}
+                            className="mx-auto"
+                          />
+                        ) : (
+                          "-"
+                        )
+                      ) : (
+                        value
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr className="border-t border-[#E2E4EA]">
+                <th
+                  scope="row"
+                  className="px-4 py-6 text-left text-xs font-semibold tracking-[0.2px] text-[#45474B]"
+                >
+                  Aksi
+                </th>
+                {columns.map((col) => {
+                  const external = col.link.startsWith("http");
+                  return (
+                    <td key={col.name} className="p-4 text-center">
+                      <Link
+                        href={col.link}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="inline-block rounded-lg bg-primary px-4 py-2 text-xs font-semibold tracking-[0.2px] text-white transition-all active:scale-95"
+                      >
+                        Buka Akun Sekarang
+                      </Link>
+                    </td>
+                  );
+                })}
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div className="max-w-md w-full border rounded-lg flex flex-col justify-between">
-          <div className="p-6 flex flex-col items-center ">
-            <Image
-              src={Valetax}
-              className="h-12 aspect-video object-contain"
-              alt="veletax"
-            />
-            <p>Offshore Regulated</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">Mauritius</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">6 Tipe</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <Icon
-              className="text-2xl text-[#25C660] mx-auto"
-              icon={"material-symbols:check-circle-outline-rounded"}
-            />
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">1 USD</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">1:2000</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">US Cent</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">MT4, MT5</p>
-          </div>
-          <div className="px-6 py-4 border-t ">
-            <p className="text-center">
-              Pasangan Mata Uang, Indeks, Logam Mulia, Kripto, Energi
-            </p>
-          </div>
-          <div className="px-6 py-4 border-t font-normal">
-            <Link
-              target="_blank"
-              href={"https://ma.valetax.com/partner/IB6406734"}
-            >
-              <Button width="w-full">Buka Akun Sekarang</Button>
-            </Link>
-          </div>
-        </div>
-      </main>
+      </div>
     </section>
   );
 };

@@ -45,6 +45,9 @@ const Footer = () => {
                 <li>
                   <Link href="/valetax">Valetax</Link>
                 </li>
+                <li>
+                  <Link href="/markets4you">Markets4you</Link>
+                </li>
               </ul>
             </div>
             <div>
@@ -65,7 +68,7 @@ const Footer = () => {
           </div>
         </div>
         <hr className="border-t md:my-12 my-6 "/>
-        <p className="md:text-sm text-xs font-light">Situs ini dikelola oleh RajaFX sebagai Introducing Broker untuk XM dan Valetax. RajaFX tidak berafiliasi dengan XM Company maupun Valetax Company  dan hanya memfasilitasi deposit serta penarikan dana klien, tanpa terlibat dalam penyimpanan atau pengelolaan dana. Informasi di situs ini bersifat umum dan bukan merupakan saran investasi. RajaFX tidak menjamin keakuratan informasi. Perdagangan keuangan, termasuk forex, berisiko tinggi dan dapat menyebabkan hilangnya modal. Kami menghimbau klien untuk memahami risiko dan berkonsultasi dengan penasihat keuangan sebelum berinvestasi. RajaFX tidak bertanggung jawab atas kerugian dana klien yang timbul akibat tindakan XM dan  Valetax atau keputusan berdasarkan informasi di situs ini.</p>
+        <p className="md:text-sm text-xs font-light">Situs ini dikelola oleh RajaFX sebagai Introducing Broker untuk XM, Valetax, dan Markets4you. RajaFX tidak berafiliasi dengan XM Company, Valetax Company, maupun Markets4you dan hanya memfasilitasi deposit serta penarikan dana klien, tanpa terlibat dalam penyimpanan atau pengelolaan dana. Informasi di situs ini bersifat umum dan bukan merupakan saran investasi. RajaFX tidak menjamin keakuratan informasi. Perdagangan keuangan, termasuk forex, berisiko tinggi dan dapat menyebabkan hilangnya modal. Kami menghimbau klien untuk memahami risiko dan berkonsultasi dengan penasihat keuangan sebelum berinvestasi. RajaFX tidak bertanggung jawab atas kerugian dana klien yang timbul akibat tindakan XM, Valetax, dan Markets4you atau keputusan berdasarkan informasi di situs ini.</p>
       </main>
     </footer>
   );
