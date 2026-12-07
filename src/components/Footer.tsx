@@ -23,13 +23,13 @@ const Footer = () => {
                   <Link href="/">Home</Link>
                 </li>
                 <li>
-                  <Link href="/perbandingan">Perbandingan</Link>
+                  <Link href="/rebate">Rebate</Link>
                 </li>
                 <li>
-                  <Link href="/rebate">Klaim Rebate</Link>
+                  <Link href="/penawaran-bonus">Penawaran Bonus</Link>
                 </li>
                 <li>
-                  <Link href="/promosi">Klaim Merchandise</Link>
+                  <Link href="/merchandise">Merchandise</Link>
                 </li>
                 <li>
                   <Link href="/hubungi-kami">Hubungi Kami</Link>
@@ -54,13 +54,15 @@ const Footer = () => {
               <h3 className="text-xl font-semibold mb-4">Sosial Media</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/">Whatsapp</Link>
+                  <Link href="https://wa.me/6283150370460" target="_blank" rel="noopener noreferrer">
+                    Whatsapp
+                  </Link>
                 </li>
                 <li>
-                  <Link href="/">Gmail</Link>
+                  <Link href="mailto:rajafxcs@gmail.com">Gmail</Link>
                 </li>
                 <li>
-                  <Link href="/">Telepon</Link>
+                  <Link href="tel:+6283150370460">Telepon</Link>
                 </li>
        
               </ul>

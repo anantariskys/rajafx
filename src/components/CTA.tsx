@@ -10,6 +10,7 @@ import Link from "next/link";
 
 const CTA = () => {
   const pathname = usePathname();
+  const isMarkets4you = pathname === "/markets4you";
 
   const getBackgroundImage = () => {
     if (pathname === "/rebate") return CTAImage3.src;
@@ -31,7 +32,11 @@ const CTA = () => {
         className="w-full md:aspect-[16/6] aspect-[16/8] rounded-2xl relative text-white flex items-center justify-center bg-primary bg-cover bg-top bg-no-repeat overflow-hidden"
         style={{ backgroundImage: `url(${getBackgroundImage()})` }}
       >
-        <div className="size-full bg-primary bg-opacity-75" />
+        <div
+          className={`size-full ${
+            isMarkets4you ? "bg-black bg-opacity-85" : "bg-primary bg-opacity-75"
+          }`}
+        />
         <div className="absolute flex text-center px-1 md:px-4 w-full flex-col md:gap-8 gap-2 items-center justify-center">
           {pathname === "/rebate" ? (
             <>
@@ -49,6 +54,19 @@ const CTA = () => {
               </p>
               <p className="md:text-base text-xs">
                 Mulai demo trading untuk mendapatkan simulasi dan uji strategi trading dengan dana virtual.
+              </p>
+            </>
+          ) : isMarkets4you ? (
+            <>
+              <p className="md:text-4xl text-xl font-bold tracking-[-0.5px] text-center md:max-w-2xl md:leading-[44px]">
+                Tertarik Mengenal{" "}
+                <br className="hidden md:block" />
+                <span className="text-[#22C55E]">Markets4you</span> Lebih Lanjut?
+              </p>
+              <p className="md:text-base text-xs text-[#B8BCC6] md:max-w-2xl md:leading-[26px]">
+                Masih memiliki pertanyaan mengenai Markets4you, pilihan akun, atau
+                proses registrasi? Tim RajaFX siap membantu memberikan informasi
+                yang Anda butuhkan.
               </p>
             </>
           ) : (
