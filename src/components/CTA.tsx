@@ -7,10 +7,12 @@ import { usePathname } from "next/navigation";
 import SectionLayout from "@/layouts/SectionLayout";
 import Button from "./Button";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 
 const CTA = () => {
   const pathname = usePathname();
   const isMarkets4you = pathname === "/markets4you";
+  const isRebate = pathname === "/rebate";
 
   const getBackgroundImage = () => {
     if (pathname === "/rebate") return CTAImage3.src;
@@ -29,22 +31,35 @@ const CTA = () => {
       }
     >
       <main
-        className="w-full md:aspect-[16/6] aspect-[16/8] rounded-2xl relative text-white flex items-center justify-center bg-primary bg-cover bg-top bg-no-repeat overflow-hidden"
+        className="w-full md:aspect-[16/6] min-h-[172px] rounded-2xl relative text-white flex items-center justify-center bg-primary bg-cover bg-top bg-no-repeat overflow-hidden"
         style={{ backgroundImage: `url(${getBackgroundImage()})` }}
       >
         <div
-          className={`size-full ${
-            isMarkets4you ? "bg-black bg-opacity-85" : "bg-primary bg-opacity-75"
+          className={`absolute inset-0 ${
+            isMarkets4you || isRebate ? "bg-black bg-opacity-85" : "bg-primary bg-opacity-75"
           }`}
         />
-        <div className="absolute flex text-center px-1 md:px-4 w-full flex-col md:gap-8 gap-2 items-center justify-center">
+        <div className="relative flex text-center px-3 md:px-4 py-6 md:py-8 w-full flex-col md:gap-6 gap-3 items-center justify-center">
           {pathname === "/rebate" ? (
             <>
-              <p className="md:text-5xl text-xl font-semibold text-center md:max-w-4xl">
-                Hubungi Customer Service dan Klaim Rebate Anda.
+              <p className="md:text-4xl text-xl font-bold tracking-[-0.5px] text-center md:max-w-2xl md:leading-[44px]">
+                Hubungi Customer Service{" "}
+                <br className="hidden md:block" />
+                dan Klaim Rebate Anda.
               </p>
-              <p className="md:text-base text-xs">
-              Hubungi Customer Service kami untuk klaim rebate dengan memberikan nomor akun Anda. Dapatkan bantuan cepat dan maksimalkan keuntungan dari setiap transaksi trading.
+              <div className="flex items-start md:items-center gap-2 rounded-lg border border-white/10 bg-white/5 md:px-4 px-3 md:py-3 py-2 text-left md:text-sm text-[10px] text-[#E8E8E9] max-w-[90%]">
+                <Icon icon="material-symbols:mail-outline" className="shrink-0 text-[#22C55E] md:text-lg text-sm" aria-hidden />
+                <p>
+                  Untuk klaim rebate silahkan email ke{" "}
+                  <a href="mailto:rajafxcs@gmail.com" className="text-[#22C55E] underline underline-offset-2">
+                    rajafxcs@gmail.com
+                  </a>{" "}
+                  dengan menyebutkan nomor akun
+                </p>
+              </div>
+              <p className="flex items-start md:items-center gap-1.5 md:text-xs text-[9px] text-[#B8BCC6] max-w-[90%] text-left">
+                <Icon icon="material-symbols:info-outline" className="shrink-0 md:text-sm text-xs" aria-hidden />
+                Disclaimer: Rebate yang tidak diklaim selama lebih dari 3 bulan akan dianggap hangus.
               </p>
             </>
           ) : pathname === "/xm/jenis-akun" || pathname.startsWith("/valetax/jenis-akun/") ? (
@@ -81,10 +96,10 @@ const CTA = () => {
             </div>
           )}
           <Link href={
-            pathname === "/rebate" ? `https://mail.google.com/mail/u/0/?fs=1&to=rajafxcs@gmail.com&su=${encodeURIComponent('Klaim Merchandise')}&tf=cm` : pathname === "/xm/jenis-akun" || pathname.startsWith("/valetax/jenis-akun/") ? 'https://ma.valetax.com/partner/IB6406734' :
+            pathname === "/xm/jenis-akun" || pathname.startsWith("/valetax/jenis-akun/") ? 'https://ma.valetax.com/partner/IB6406734' :
             '/hubungi-kami'
           }>
-            <Button variant="secondary">{pathname === "/rebate" ? 'Klaim Rebate' : pathname === "/xm/jenis-akun" || pathname.startsWith("/valetax/jenis-akun/") ? 'Mulai' : 'Hubungi Kami'}</Button>
+            <Button variant="secondary">{pathname === "/xm/jenis-akun" || pathname.startsWith("/valetax/jenis-akun/") ? 'Mulai' : 'Hubungi Kami'}</Button>
           </Link>
         </div>
       </main>

@@ -202,7 +202,7 @@ export default function Merch() {
                 <div>
                   <div className="flex gap-4 mt-8">
                     <a
-                      href="https://wa.me/6283150370460"
+                      href="https://wa.me/6281919771617"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-block px-6 py-2.5 rounded-lg font-medium bg-neutral-700 text-white hover:bg-neutral-800 transition-colors"
@@ -249,7 +249,7 @@ export default function Merch() {
                 <div>
                   <div className="flex gap-4 mt-8">
                     <a
-                      href="https://wa.me/6283150370460"
+                      href="https://wa.me/6281919771617"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-block px-6 py-2.5 rounded-lg font-medium bg-neutral-700 text-white hover:bg-neutral-800 transition-colors"

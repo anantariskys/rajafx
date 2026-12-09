@@ -1,5 +1,5 @@
 export const MARKETS4YOU_AFFILIATE_URL =
-  "https://account.markets4you.online/en/user-registration/?affid=wudfpw5";
+  "https://account.markets4you.online/en/user-registration/?affid=rzvum72";
 
 export const layananMarkets4you = [
   {

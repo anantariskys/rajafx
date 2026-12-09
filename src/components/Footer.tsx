@@ -54,7 +54,7 @@ const Footer = () => {
               <h3 className="text-xl font-semibold mb-4">Sosial Media</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="https://wa.me/6283150370460" target="_blank" rel="noopener noreferrer">
+                  <Link href="https://wa.me/6281919771617" target="_blank" rel="noopener noreferrer">
                     Whatsapp
                   </Link>
                 </li>
@@ -62,7 +62,7 @@ const Footer = () => {
                   <Link href="mailto:rajafxcs@gmail.com">Gmail</Link>
                 </li>
                 <li>
-                  <Link href="tel:+6283150370460">Telepon</Link>
+                  <Link href="tel:+6281919771617">Telepon</Link>
                 </li>
        
               </ul>
